@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixora - Modern Social App</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --bg:#07080c;
+    --card:#101218;
+    --card2:#171923;
+    --border:#252936;
+    --text:#fff;
+    --muted:#9298a8;
+    --purple:#805cff;
+    --pink:#ff3d81;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Inter,Arial,Helvetica,sans-serif;
+    background:
+        radial-gradient(circle at 80% -10%,rgba(126,77,255,.24),transparent 30%),
+        radial-gradient(circle at 10% 100%,rgba(255,50,120,.10),transparent 30%),
+        #07080c;
+    color:var(--text);
+    min-height:100vh;
+}
+
+button{
+    border:0;
+    outline:0;
+    color:white;
+    background:none;
+    cursor:pointer;
+}
+
+img{
+    display:block;
+    max-width:100%;
+}
+
+/* ==============================
+   SIDEBAR
+============================== */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    width:250px;
+    padding:32px 18px;
+    background:rgba(7,8,12,.88);
+    backdrop-filter:blur(22px);
+    border-right:1px solid var(--border);
+    z-index:100;
+}
+
+.logo{
+    margin:0 12px 48px;
+    font-size:32px;
+    font-weight:900;
+    letter-spacing:-1.5px;
+    background:linear-gradient(90deg,#fff,#a486ff);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.nav{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.nav button{
+    width:100%;
+    padding:15px 17px;
+    border-radius:15px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    font-size:17px;
+    text-align:left;
+    transition:.25s ease;
+}
+
+.nav button:hover{
+    background:#171923;
+    transform:translateX(2px);
+}
+
+.nav button.active{
+    background:linear-gradient(
+        90deg,
+        rgba(128,92,255,.18),
+        rgba(128,92,255,.05)
+    );
+    font-weight:700;
+}
+
+.more{
+    position:absolute;
+    bottom:25px;
+    left:18px;
+    right:18px;
+}
+
+/* ==============================
+   MAIN
+============================== */
+
+.main{
+    margin-left:250px;
+    padding:28px 30px 60px;
+}
+
+.page{
+    display:none;
+    max-width:1180px;
+    margin:auto;
+}
+
+.page.active{
+    display:block;
+}
+
+/* MOBILE HEADER */
+
+.mobile-header{
+    display:none;
+}
+
+.mobile-logo{
+    font-size:27px;
+    font-weight:900;
+    background:linear-gradient(90deg,#fff,#a486ff);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+/* ==============================
+   HOME
+============================== */
+
+.home-layout{
+    max-width:1100px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:minmax(450px,660px) 300px;
+    gap:50px;
+}
+
+/* STORIES */
+
+.stories{
+    display:flex;
+    gap:18px;
+    overflow-x:auto;
+    padding:18px;
+    margin-bottom:22px;
+    border:1px solid var(--border);
+    border-radius:22px;
+    background:rgba(16,18,24,.88);
+    box-shadow:0 15px 50px rgba(0,0,0,.18);
+}
+
+.stories::-webkit-scrollbar{
+    display:none;
+}
+
+.story{
+    min-width:68px;
+    text-align:center;
+}
+
+.story-ring{
+    width:64px;
+    height:64px;
+    padding:3px;
+    border-radius:50%;
+    background:
+        linear-gradient(
+            135deg,
+            #ffce3d,
+            #ff4e85,
+            #814dff
+        );
+}
+
+.story-avatar{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    border:3px solid #11131a;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:19px;
+    font-weight:800;
+}
+
+.story-name{
+    margin-top:7px;
+    color:#ddd;
+    font-size:11px;
+}
+
+/* AVATARS */
+
+.a1{
+    background:linear-gradient(135deg,#333c9c,#8359ed);
+}
+
+.a2{
+    background:linear-gradient(135deg,#d9876b,#7148ef);
+}
+
+.a3{
+    background:linear-gradient(135deg,#45c18e,#2588dc);
+}
+
+.a4{
+    background:linear-gradient(135deg,#ff865a,#db3d8d);
+}
+
+.a5{
+    background:linear-gradient(135deg,#f2c85b,#439fd8);
+}
+
+/* ==============================
+   POST
+============================== */
+
+.post{
+    overflow:hidden;
+    margin-bottom:24px;
+    border:1px solid var(--border);
+    border-radius:22px;
+    background:rgba(16,18,24,.92);
+    box-shadow:0 15px 45px rgba(0,0,0,.20);
+}
+
+.post-header{
+    padding:16px 18px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.user{
+    display:flex;
+    align-items:center;
+    gap:11px;
+}
+
+.mini-avatar{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:800;
+}
+
+.user-info small{
+    display:block;
+    color:var(--muted);
+    font-size:11px;
+    margin-top:4px;
+}
+
+/* PHOTO */
+
+.photo{
+    position:relative;
+    height:500px;
+    overflow:hidden;
+    background:#222;
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .6s ease;
+}
+
+.post:hover .photo img{
+    transform:scale(1.035);
+}
+
+.photo::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        to top,
+        rgba(0,0,0,.18),
+        transparent 40%
+    );
+    pointer-events:none;
+}
+
+/* ACTIONS */
+
+.actions{
+    padding:14px 18px 10px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.action-left{
+    display:flex;
+    gap:17px;
+}
+
+.action-btn{
+    font-size:25px;
+    transition:.18s ease;
+}
+
+.action-btn:hover{
+    transform:scale(1.12);
+}
+
+.like-btn.liked{
+    color:#ff3f70;
+    animation:heart .25s ease;
+}
+
+@keyframes heart{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.4)}
+    100%{transform:scale(1)}
+}
+
+.post-content{
+    padding:0 18px 18px;
+}
+
+.like-count{
+    font-size:14px;
+}
+
+.caption{
+    margin-top:8px;
+    line-height:1.5;
+    font-size:14px;
+}
+
+.comments{
+    color:var(--muted);
+    margin-top:9px;
+    font-size:13px;
+}
+
+.time{
+    display:block;
+    margin-top:12px;
+    color:#616778;
+    font-size:10px;
+}
+
+/* DOUBLE CLICK HEART */
+
+.big-heart{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%) scale(.4);
+    font-size:100px;
+    opacity:0;
+    pointer-events:none;
+}
+
+.big-heart.show{
+    animation:bigHeart .8s ease forwards;
+}
+
+@keyframes bigHeart{
+    0%{
+        opacity:0;
+        transform:translate(-50%,-50%) scale(.4);
+    }
+    25%{
+        opacity:1;
+        transform:translate(-50%,-50%) scale(1.15);
+    }
+    70%{
+        opacity:1;
+        transform:translate(-50%,-50%) scale(1);
+    }
+    100%{
+        opacity:0;
+        transform:translate(-50%,-50%) scale(1);
+    }
+}
+
+/* ==============================
+   RIGHT PANEL
+============================== */
+
+.right{
+    padding-top:20px;
+}
+
+.profile-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.profile-avatar-small{
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:
+        linear-gradient(135deg,#f7d25d,#fc8d83);
+    font-size:24px;
+    font-weight:800;
+}
+
+.profile-row small{
+    display:block;
+    color:var(--muted);
+    margin-top:4px;
+}
+
+.switch{
+    margin-left:auto;
+    color:#9a86ff;
+    font-weight:700;
+}
+
+.suggestion-title{
+    display:flex;
+    justify-content:space-between;
+    margin:34px 0 18px;
+    color:var(--muted);
+    font-size:13px;
+}
+
+.suggestion-title b{
+    color:white;
+}
+
+.suggestion{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:17px 0;
+}
+
+.suggestion-info{
+    flex:1;
+}
+
+.suggestion-info small{
+    display:block;
+    color:var(--muted);
+    margin-top:3px;
+    font-size:11px;
+}
+
+.follow{
+    color:#9885ff;
+    font-weight:700;
+}
+
+.follow.following{
+    color:white;
+}
+
+.footer{
+    margin-top:40px;
+    color:#5b6272;
+    font-size:11px;
+    line-height:1.9;
+}
+
+/* ==============================
+   SEARCH
+============================== */
+
+.search-heading{
+    max-width:750px;
+    margin:15px auto 25px;
+}
+
+.search-heading h1{
+    font-size:30px;
+}
+
+.search-heading p{
+    color:var(--muted);
+    margin-top:6px;
+}
+
+.search-box{
+    max-width:750px;
+    margin:auto;
+    padding:15px 18px;
+    display:flex;
+    gap:10px;
+    align-items:center;
+    border-radius:17px;
+    border:1px solid var(--border);
+    background:#171923;
+}
+
+.search-box input{
+    flex:1;
+    border:none;
+    outline:none;
+    color:white;
+    background:transparent;
+    font-size:16px;
+}
+
+.search-results{
+    max-width:750px;
+    margin:18px auto;
+}
+
+.search-result{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:15px;
+    margin-bottom:10px;
+    border-radius:16px;
+    border:1px solid var(--border);
+    background:#11131a;
+}
+
+.search-result small{
+    display:block;
+    color:var(--muted);
+    margin-top:4px;
+}
+
+/* ==============================
+   REELS
+============================== */
+
+.reels-top{
+    margin:10px 0 25px;
+}
+
+.reels-top h1{
+    font-size:36px;
+}
+
+.reels-top p{
+    margin-top:6px;
+    color:var(--muted);
+}
+
+.reels-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.reel{
+    position:relative;
+    aspect-ratio:9/15;
+    overflow:hidden;
+    border-radius:20px;
+    border:1px solid var(--border);
+    background:#111;
+    box-shadow:0 15px 40px rgba(0,0,0,.22);
+}
+
+.reel canvas{
+    width:100%;
+    height:100%;
+    display:block;
+}
+
+.reel::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        linear-gradient(
+            to top,
+            rgba(0,0,0,.72),
+            transparent 48%
+        );
+    pointer-events:none;
+}
+
+.reel-play{
+    position:absolute;
+    right:12px;
+    top:12px;
+    width:37px;
+    height:37px;
+    border-radius:50%;
+    background:rgba(0,0,0,.38);
+    backdrop-filter:blur(8px);
+    z-index:5;
+}
+
+.reel-info{
+    position:absolute;
+    left:14px;
+    right:12px;
+    bottom:14px;
+    z-index:5;
+    text-shadow:0 2px 10px #000;
+}
+
+.reel-info span{
+    display:block;
+    margin-top:5px;
+    font-size:12px;
+}
+
+/* ==============================
+   PROFILE
+============================== */
+
+.cover{
+    height:245px;
+    border-radius:26px;
+    background:
+        radial-gradient(circle at 20% 20%,#ff6a8d,transparent 25%),
+        radial-gradient(circle at 80% 70%,#12c8b4,transparent 28%),
+        linear-gradient(120deg,#322070,#805cff,#171a50);
+}
+
+.profile-card{
+    margin:-50px 30px 0;
+    position:relative;
+    padding:22px;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    border:1px solid var(--border);
+    background:rgba(16,18,24,.96);
+    border-radius:22px;
+}
+
+.profile-avatar{
+    width:86px;
+    height:86px;
+    border-radius:50%;
+    border:4px solid #101218;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    font-weight:800;
+    background:linear-gradient(135deg,#f7d25d,#fc8d83);
+}
+
+.profile-info h2{
+    margin-bottom:8px;
+}
+
+.profile-info p{
+    color:var(--muted);
+}
+
+.edit{
+    margin-left:10px;
+    padding:8px 13px;
+    border:1px solid var(--border);
+    border-radius:9px;
+}
+
+.stats{
+    max-width:520px;
+    margin:18px auto;
+    padding:17px;
+    border-radius:18px;
+    border:1px solid var(--border);
+    background:#11131a;
+    display:flex;
+    justify-content:space-around;
+    text-align:center;
+}
+
+.stats span{
+    display:block;
+    color:var(--muted);
+    font-size:11px;
+    margin-top:4px;
+}
+
+.profile-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+}
+
+.tile{
+    aspect-ratio:1;
+    overflow:hidden;
+    border-radius:10px;
+}
+
+.tile img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.4s;
+}
+
+.tile:hover img{
+    transform:scale(1.08);
+}
+
+/* ==============================
+   TOAST
+============================== */
+
+.toast{
+    position:fixed;
+    left:50%;
+    bottom:28px;
+    transform:translate(-50%,30px);
+    opacity:0;
+    z-index:500;
+    padding:12px 19px;
+    border-radius:50px;
+    color:#111;
+    background:white;
+    font-weight:800;
+    transition:.25s;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translate(-50%,0);
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media(max-width:1100px){
+
+    .sidebar{
+        width:80px;
+    }
+
+    .logo{
+        font-size:21px;
+        margin-left:9px;
+    }
+
+    .nav button span,
+    .more span{
+        display:none;
+    }
+
+    .main{
+        margin-left:80px;
+    }
+
+    .home-layout{
+        grid-template-columns:1fr;
+    }
+
+    .right{
+        display:none;
+    }
+
+    .reels-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+
+@media(max-width:700px){
+
+    .sidebar{
+        display:none;
+    }
+
+    .main{
+        margin-left:0;
+        padding:10px 12px 40px;
+    }
+
+    .mobile-header{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        padding:9px 5px 17px;
+    }
+
+    .home-layout{
+        display:block;
+    }
+
+    .stories{
+        padding:15px;
+        border-radius:18px;
+    }
+
+    .photo{
+        height:420px;
+    }
+
+    .post{
+        border-radius:18px;
+    }
+
+    .reels-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap:10px;
+    }
+
+    .profile-card{
+        margin:-30px 0 0;
+        padding:15px;
+    }
+
+    .profile-avatar{
+        width:68px;
+        height:68px;
+        font-size:24px;
+    }
+
+    .profile-grid{
+        gap:5px;
+    }
+}
+
+@media(max-width:430px){
+
+    .photo{
+        height:370px;
+    }
+
+    .reels-top h1{
+        font-size:30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        Pixora
+    </div>
+
+    <nav class="nav">
+
+        <button class="nav-btn active" data-page="home">
+            🏠 <span>Home</span>
+        </button>
+
+        <button class="nav-btn" data-page="search">
+            🔍 <span>Search</span>
+        </button>
+
+        <button class="nav-btn" data-page="reels">
+            🎬 <span>Reels</span>
+        </button>
+
+        <button class="nav-btn" data-page="profile">
+            👤 <span>Profile</span>
+        </button>
+
+    </nav>
+
+    <button class="nav more">
+        ☰ <span>More</span>
+    </button>
+
+</aside>
+
+
+<main class="main">
+
+<!-- MOBILE HEADER -->
+
+<div class="mobile-header">
+    <div class="mobile-logo">
+        Pixora
+    </div>
+
+    <div>
+        ♡ &nbsp; ✉
+    </div>
+</div>
+
+
+<!-- =========================
+     HOME PAGE
+========================= -->
+
+<section id="home" class="page active">
+
+<div class="home-layout">
+
+<div>
+
+<!-- STORIES -->
+
+<div class="stories">
+
+<div class="story">
+    <div class="story-ring">
+        <div class="story-avatar">+</div>
+    </div>
+    <div class="story-name">Your story</div>
+</div>
+
+<div class="story">
+    <div class="story-ring">
+        <div class="story-avatar a1">A</div>
+    </div>
+    <div class="story-name">alex</div>
+</div>
+
+<div class="story">
+    <div class="story-ring">
+        <div class="story-avatar a2">S</div>
+    </div>
+    <div class="story-name">sofia</div>
+</div>
+
+<div class="story">
+    <div class="story-ring">
+        <div class="story-avatar a3">R</div>
+    </div>
+    <div class="story-name">rahul</div>
+</div>
+
+<div class="story">
+    <div class="story-ring">
+        <div class="story-avatar a4">N</div>
+    </div>
+    <div class="story-name">nora</div>
+</div>
+
+<div class="story">
+    <div class="story-ring">
+        <div class="story-avatar a5">M</div>
+    </div>
+    <div class="story-name">maria</div>
+</div>
+
+</div>
+
+
+<!-- POST 1 -->
+
+<article class="post">
+
+<div class="post-header">
+
+<div class="user">
+
+<div class="mini-avatar a2">
+S
+</div>
+
+<div class="user-info">
+<b>sofia.design</b>
+<small>Jaipur, India</small>
+</div>
+
+</div>
+
+<button>•••</button>
+
+</div>
+
+
+<div class="photo double-photo">
+
+<img
+src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=90"
+alt="Creative workspace"
+>
+
+<div class="big-heart">
+❤️
+</div>
+
+</div>
+
+
+<div class="actions">
+
+<div class="action-left">
+
+<button class="action-btn like-btn">
+♡
+</button>
+
+<button class="action-btn">
+💬
+</button>
+
+<button class="action-btn">
+➤
+</button>
+
+</div>
+
+<button class="action-btn">
+🔖
+</button>
+
+</div>
+
+
+<div class="post-content">
+
+<div class="like-count">
+<b>1,284 likes</b>
+</div>
+
+<p class="caption">
+<b>sofia.design</b>
+ Creating beautiful spaces, one idea at a time ✨
+</p>
+
+<div class="comments">
+View all 48 comments
+</div>
+
+<div class="time">
+2 HOURS AGO
+</div>
+
+</div>
+
+</article>
+
+
+<!-- POST 2 -->
+
+<article class="post">
+
+<div class="post-header">
+
+<div class="user">
+
+<div class="mini-avatar a4">
+N
+</div>
+
+<div class="user-info">
+<b>nora.travel</b>
+<small>Udaipur</small>
+</div>
+
+</div>
+
+<button>•••</button>
+
+</div>
+
+
+<div class="photo double-photo">
+
+<img
+src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=90"
+alt="Beautiful beach"
+>
+
+<div class="big-heart">
+❤️
+</div>
+
+</div>
+
+
+<div class="actions">
+
+<div class="action-left">
+
+<button class="action-btn like-btn">
+♡
+</button>
+
+<button class="action-btn">
+💬
+</button>
+
+<button class="action-btn">
+➤
+</button>
+
+</div>
+
+<button class="action-btn">
+🔖
+</button>
+
+</div>
+
+
+<div class="post-content">
+
+<div class="like-count">
+<b>942 likes</b>
+</div>
+
+<p class="caption">
+<b>nora.travel</b>
+ Weekend mood: explore, breathe, repeat 🌊
+</p>
+
+<div class="comments">
+View all 31 comments
+</div>
+
+<div class="time">
+5 HOURS AGO
+</div>
+
+</div>
+
+</article>
+
+
+<!-- POST 3 -->
+
+<article class="post">
+
+<div class="post-header">
+
+<div class="user">
+
+<div class="mini-avatar a3">
+R
+</div>
+
+<div class="user-info">
+<b>rahul.fit</b>
+<small>Mumbai, India</small>
+</div>
+
+</div>
+
+<button>•••</button>
+
+</div>
+
+
+<div class="photo double-photo">
+
+<img
+src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=90"
+alt="Fitness"
+>
+
+<div class="big-heart">
+❤️
+</div>
+
+</div>
+
+
+<div class="actions">
+
+<div class="action-left">
+
+<button class="action-btn like-btn">
+♡
+</button>
+
+<button class="action-btn">
+💬
+</button>
+
+<button class="action-btn">
+➤
+</button>
+
+</div>
+
+<button class="action-btn">
+🔖
+</button>
+
+</div>
+
+
+<div class="post-content">
+
+<div class="like-count">
+<b>2,104 likes</b>
+</div>
+
+<p class="caption">
+<b>rahul.fit</b>
+ Small steps every day. Stronger than yesterday 💪
+</p>
+
+<div class="comments">
+View all 72 comments
+</div>
+
+<div class="time">
+8 HOURS AGO
+</div>
+
+</div>
+
+</article>
+
+</div>
+
+
+<!-- RIGHT SIDE -->
+
+<aside class="right">
+
+<div class="profile-row">
+
+<div class="profile-avatar-small">
+A
+</div>
+
+<div>
+<b>anas.dev</b>
+<small>Web developer</small>
+</div>
+
+<button class="switch">
+Switch
+</button>
+
+</div>
+
+
+<div class="suggestion-title">
+<span>Suggestions for you</span>
+<b>See All</b>
+</div>
+
+
+<div class="suggestion">
+
+<div class="mini-avatar a1">
+K
+</div>
+
+<div class="suggestion-info">
+<b>kiran.codes</b>
+<small>Followed by sofia</small>
+</div>
+
+<button class="follow">
+Follow
+</button>
+
+</div>
+
+
+<div class="suggestion">
+
+<div class="mini-avatar a3">
+R
+</div>
+
+<div class="suggestion-info">
+<b>rahul.fit</b>
+<small>New to Pixora</small>
+</div>
+
+<button class="follow">
+Follow
+</button>
+
+</div>
+
+
+<div class="suggestion">
+
+<div class="mini-avatar a5">
+M
+</div>
+
+<div class="suggestion-info">
+<b>maria.art</b>
+<small>Popular creator</small>
+</div>
+
+<button class="follow">
+Follow
+</button>
+
+</div>
+
+
+<div class="suggestion">
+
+<div class="mini-avatar a4">
+N
+</div>
+
+<div class="suggestion-info">
+<b>neha.food</b>
+<small>New creator</small>
+</div>
+
+<button class="follow">
+Follow
+</button>
+
+</div>
+
+
+<div class="footer">
+About · Help · Privacy · Terms · Locations
+<br><br>
+© 2026 PIXORA
+</div>
+
+</aside>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     SEARCH
+========================= -->
+
+<section id="search" class="page">
+
+<div class="search-heading">
+
+<h1>Search</h1>
+
+<p>
+Discover creators and people
+</p>
+
+</div>
+
+
+<div class="search-box">
+
+<input
+id="searchInput"
+placeholder="Search creators, hashtags..."
+>
+
+<span>
+🔍
+</span>
+
+</div>
+
+
+<div
+id="searchResults"
+class="search-results">
+</div>
+
+</section>
+
+
+<!-- =========================
+     REELS
+========================= -->
+
+<section id="reels" class="page">
+
+<div class="reels-top">
+
+<h1>Reels</h1>
+
+<p>
+Watch trending reels and discover creators
+</p>
+
+</div>
+
+
+<div class="reels-grid">
+
+
+<div class="reel">
+<canvas class="reelCanvas" data-id="1"></canvas>
+<button class="reel-play">Ⅱ</button>
+
+<div class="reel-info">
+<b>@sofia.design</b>
+<span>Morning inspiration ✨</span>
+</div>
+</div>
+
+
+<div class="reel">
+<canvas class="reelCanvas" data-id="2"></canvas>
+<button class="reel-play">Ⅱ</button>
+
+<div class="reel-info">
+<b>@rahul.fit</b>
+<span>Keep moving 💪</span>
+</div>
+</div>
+
+
+<div class="reel">
+<canvas class="reelCanvas" data-id="3"></canvas>
+<button class="reel-play">Ⅱ</button>
+
+<div class="reel-info">
+<b>@nora.travel</b>
+<span>Beautiful destination 🌊</span>
+</div>
+</div>
+
+
+<div class="reel">
+<canvas class="reelCanvas" data-id="4"></canvas>
+<button class="reel-play">Ⅱ</button>
+
+<div class="reel-info">
+<b>@maria.art</b>
+<span>Art everywhere 🎨</span>
+</div>
+</div>
+
+
+<div class="reel">
+<canvas class="reelCanvas" data-id="5"></canvas>
+<button class="reel-play">Ⅱ</button>
+
+<div class="reel-info">
+<b>@kiran.codes</b>
+<span>Let's code 💻</span>
+</div>
+</div>
+
+
+<div class="reel">
+<canvas class="reelCanvas" data-id="6"></canvas>
+<button class="reel-play">Ⅱ</button>
+
+<div class="reel-info">
+<b>@alex.music</b>
+<span>Music vibes 🎧</span>
+</div>
+</div>
+
+
+<div class="reel">
+<canvas class="reelCanvas" data-id="7"></canvas>
+<button class="reel-play">Ⅱ</button>
+
+<div class="reel-info">
+<b>@neha.food</b>
+<span>Food time 🌶️</span>
+</div>
+</div>
+
+
+<div class="reel">
+<canvas class="reelCanvas" data-id="8"></canvas>
+<button class="reel-play">Ⅱ</button>
+
+<div class="reel-info">
+<b>@dev.journey</b>
+<span>Build your future 🚀</span>
+</div>
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     PROFILE
+========================= -->
+
+<section id="profile" class="page">
+
+<div class="cover"></div>
+
+
+<div class="profile-card">
+
+<div class="profile-avatar">
+A
+</div>
+
+<div class="profile-info">
+
+<h2>
+anas.dev
+
+<button class="edit">
+Edit profile
+</button>
+
+</h2>
+
+<p>
+Creative developer • Building cool things ✨
+</p>
+
+</div>
+
+</div>
+
+
+<div class="stats">
+
+<div>
+<b>24</b>
+<span>Posts</span>
+</div>
+
+<div>
+<b>1.8K</b>
+<span>Followers</span>
+</div>
+
+<div>
+<b>312</b>
+<span>Following</span>
+</div>
+
+</div>
+
+
+<div class="profile-grid">
+
+<div class="tile">
+<img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=80">
+</div>
+
+<div class="tile">
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80">
+</div>
+
+<div class="tile">
+<img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=80">
+</div>
+
+<div class="tile">
+<img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=700&q=80">
+</div>
+
+<div class="tile">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80">
+</div>
+
+<div class="tile">
+<img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=700&q=80">
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- TOAST -->
+
+<div class="toast" id="toast">
+Liked ❤️
+</div>
+
+
+<script>
+
+/* =========================
+   NAVIGATION
+========================= */
+
+const navButtons =
+document.querySelectorAll(".nav-btn[data-page]");
+
+const pages =
+document.querySelectorAll(".page");
+
+
+navButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        navButtons.forEach(btn =>
+            btn.classList.remove("active")
+        );
+
+        button.classList.add("active");
+
+
+        pages.forEach(page =>
+            page.classList.remove("active")
+        );
+
+
+        document
+        .getElementById(button.dataset.page)
+        .classList.add("active");
+
+
+        window.scrollTo({
+            top:0,
+            behavior:"smooth"
+        });
+
+    });
+
+});
+
+
+/* =========================
+   TOAST
+========================= */
+
+const toast =
+document.getElementById("toast");
+
+
+function showToast(text){
+
+    toast.textContent = text;
+
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    },1000);
+
+}
+
+
+/* =========================
+   LIKE
+========================= */
+
+document
+.querySelectorAll(".like-btn")
+.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        button.classList.toggle("liked");
+
+        if(button.classList.contains("liked")){
+
+            button.textContent="♥";
+
+            showToast("Liked ❤️");
+
+        }else{
+
+            button.textContent="♡";
+
+            showToast("Like removed");
+
+        }
+
+    });
+
+});
+
+
+/* =========================
+   FOLLOW
+========================= */
+
+document
+.querySelectorAll(".follow")
+.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        button.classList.toggle("following");
+
+        if(button.classList.contains("following")){
+
+            button.textContent="Following";
+
+        }else{
+
+            button.textContent="Follow";
+
+        }
+
+    });
+
+});
+
+
+/* =========================
+   DOUBLE CLICK PHOTO
+========================= */
+
+document
+.querySelectorAll(".double-photo")
+.forEach(photo => {
+
+    photo.addEventListener("dblclick", () => {
+
+        const heart =
+        photo.querySelector(".big-heart");
+
+        const like =
+        photo
+        .closest(".post")
+        .querySelector(".like-btn");
+
+
+        heart.classList.remove("show");
+
+        void heart.offsetWidth;
+
+        heart.classList.add("show");
+
+        if(!like.classList.contains("liked")){
+
+            like.classList.add("liked");
+
+            like.textContent="♥";
+
+        }
+
+    });
+
+});
+
+
+/* =========================
+   SEARCH
+========================= */
+
+const people=[
+
+["K","kiran.codes","Creative coder"],
+["R","rahul.fit","Fitness creator"],
+["M","maria.art","Digital artist"],
+["N","nora.travel","Travel creator"],
+["A","alex.music","Music creator"],
+["S","sofia.design","Designer"],
+["D","dev.journey","Developer"],
+["F","neha.food","Food creator"]
+
+];
+
+
+const searchInput =
+document.getElementById("searchInput");
+
+const searchResults =
+document.getElementById("searchResults");
+
+
+function renderSearch(query=""){
+
+    const filtered =
+    people.filter(person =>
+        (
+            person[1]+" "+person[2]
+        )
+        .toLowerCase()
+        .includes(query.toLowerCase())
+    );
+
+
+    searchResults.innerHTML="";
+
+
+    if(filtered.length===0){
+
+        searchResults.innerHTML=`
+            <div class="search-result">
+                No results found 😔
+            </div>
+        `;
+
+        return;
+    }
+
+
+    filtered.forEach(person => {
+
+        const item =
+        document.createElement("div");
+
+        item.className="search-result";
+
+        item.innerHTML=`
+
+            <div class="mini-avatar a${Math.floor(Math.random()*5)+1}">
+                ${person[0]}
+            </div>
+
+            <div>
+                <b>${person[1]}</b>
+                <small>${person[2]}</small>
+            </div>
+
+        `;
+
+        searchResults.appendChild(item);
+
+    });
+
+}
+
+
+searchInput.addEventListener(
+    "input",
+    event =>
+        renderSearch(event.target.value)
+);
+
+
+renderSearch();
+
+
+/* =========================
+   REELS ENGINE
+========================= */
+
+const reelColors=[
+
+["#162c70","#ff7676","#7559ff"],
+["#103b4b","#13b2ab","#ec8e72"],
+["#42215f","#ffd166","#ef476f"],
+["#103b60","#2f80ed","#5bcdf2"],
+["#083d2f","#1d976c","#93f9b9"],
+["#2d155b","#8e2de2","#4a00e0"],
+["#4c170d","#ff7a18","#af002d"],
+["#0a3150","#00c6ff","#0072ff"]
+
+];
+
+
+document
+.querySelectorAll(".reelCanvas")
+.forEach(canvas => {
+
+    const ctx =
+    canvas.getContext("2d");
+
+    const index =
+    Number(canvas.dataset.id)-1;
+
+    let time=0;
+    let playing=true;
+
+
+    function resize(){
+
+        const rect =
+        canvas.getBoundingClientRect();
+
+        canvas.width =
+        rect.width*devicePixelRatio;
+
+        canvas.height =
+        rect.height*devicePixelRatio;
+
+    }
+
+
+    resize();
+
+    window.addEventListener(
+        "resize",
+        resize
+    );
+
+
+    function animate(){
+
+        const w =
+        canvas.clientWidth;
+
+        const h =
+        canvas.clientHeight;
+
+
+        ctx.setTransform(
+            devicePixelRatio,
+            0,
+            0,
+            devicePixelRatio,
+            0,
+            0
+        );
+
+
+        const c =
+        reelColors[index];
+
+
+        const gradient =
+        ctx.createLinearGradient(
+            0,
+            0,
+            w,
+            h
+        );
+
+
+        gradient.addColorStop(0,c[0]);
+        gradient.addColorStop(.5,c[1]);
+        gradient.addColorStop(1,c[2]);
+
+
+        ctx.fillStyle=gradient;
+
+        ctx.fillRect(
+            0,
+            0,
+            w,
+            h
+        );
+
+
+        /* GLOWING ORBS */
+
+        for(let i=0;i<7;i++){
+
+            const x =
+            w*(.08+.14*i)
+            +
+            Math.sin(time/29+i)*55;
+
+
+            const y =
+            h*(.15+.12*i)
+            +
+            Math.cos(time/32+i)*65;
+
+
+            const r =
+            75 +
+            Math.sin(time/20+i)*30;
+
+
+            const glow =
+            ctx.createRadialGradient(
+                x,
+                y,
+                0,
+                x,
+                y,
+                r
+            );
+
+
+            glow.addColorStop(
+                0,
+                "rgba(255,255,255,.34)"
+            );
+
+            glow.addColorStop(
+                1,
+                "rgba(255,255,255,0)"
+            );
+
+
+            ctx.fillStyle=glow;
+
+            ctx.beginPath();
+
+            ctx.arc(
+                x,
+                y,
+                r,
+                0,
+                Math.PI*2
+            );
+
+            ctx.fill();
+
+        }
+
+
+        ctx.fillStyle=
+        "rgba(0,0,0,.14)";
+
+        ctx.fillRect(
+            0,
+            0,
+            w,
+            h
+        );
+
+
+        /* TEXT */
+
+        ctx.textAlign="center";
+
+        ctx.fillStyle="#fff";
+
+        ctx.font="900 28px Arial";
+
+        ctx.fillText(
+            "PIXORA",
+            w/2,
+            h*.47
+        );
+
+
+        ctx.font="700 17px Arial";
+
+        ctx.fillText(
+            "REEL "+(index+1),
+            w/2,
+            h*.53
+        );
+
+
+        ctx.font="13px Arial";
+
+        ctx.fillText(
+            "Tap to pause",
+            w/2,
+            h*.59
+        );
+
+
+        if(playing){
+
+            time++;
+
+            requestAnimationFrame(
+                animate
+            );
+
+        }
+
+    }
+
+
+    animate();
+
+
+    const playBtn =
+    canvas.parentElement
+    .querySelector(".reel-play");
+
+
+    canvas.addEventListener(
+        "click",
+        () => {
+
+            playing=!playing;
+
+            playBtn.textContent =
+                playing ? "Ⅱ" : "▶";
+
+
+            if(playing){
+                animate();
+            }
+
+        }
+    );
+
+});
+
+</script>
+
+</body>
+</html>

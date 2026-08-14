@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenField Agriculture</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background:#f7f5ee;
+    color:#26352a;
+    line-height:1.6;
+}
+
+header{
+    background:#fff;
+    border-bottom:1px solid #ddd;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.navbar{
+    max-width:1200px;
+    margin:auto;
+    height:72px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 20px;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:bold;
+    color:#286b35;
+}
+
+.logo span{
+    color:#d38a2e;
+}
+
+nav{
+    display:flex;
+    gap:25px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#333;
+    font-size:15px;
+    cursor:pointer;
+}
+
+nav a:hover{
+    color:#286b35;
+}
+
+.menu{
+    display:none;
+    font-size:28px;
+    cursor:pointer;
+}
+
+/* PAGES */
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+/* HOME */
+
+.hero{
+    min-height:580px;
+    background:
+    linear-gradient(rgba(22,55,28,.45),rgba(22,55,28,.45)),
+    url("https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1600&q=80");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+}
+
+.hero-content{
+    max-width:1200px;
+    width:100%;
+    margin:auto;
+    padding:30px;
+    color:white;
+}
+
+.hero-content h1{
+    font-family:Georgia,serif;
+    font-size:58px;
+    max-width:700px;
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    max-width:620px;
+    font-size:18px;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:13px 24px;
+    background:#d48b2d;
+    color:white;
+    text-decoration:none;
+    border:none;
+    cursor:pointer;
+    border-radius:4px;
+    font-size:15px;
+}
+
+.btn:hover{
+    background:#b9701d;
+}
+
+/* COMMON */
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:70px 20px;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.title h2{
+    font-family:Georgia,serif;
+    color:#245c30;
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+.title p{
+    color:#666;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border:1px solid #ddd;
+    border-radius:7px;
+    overflow:hidden;
+    transition:.25s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.card img{
+    width:100%;
+    height:210px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:22px;
+}
+
+.card h3{
+    color:#286b35;
+    margin-bottom:9px;
+}
+
+.card p{
+    color:#666;
+    font-size:14px;
+}
+
+/* HOME INFO */
+
+.info{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+}
+
+.info img{
+    width:100%;
+    border-radius:6px;
+}
+
+.info h2{
+    font-family:Georgia,serif;
+    color:#245c30;
+    font-size:35px;
+    margin-bottom:15px;
+}
+
+.info p{
+    color:#555;
+    margin-bottom:15px;
+}
+
+/* STAT */
+
+.stats{
+    background:#286b35;
+    color:white;
+}
+
+.stat-grid{
+    max-width:1100px;
+    margin:auto;
+    padding:45px 20px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    text-align:center;
+}
+
+.stat h3{
+    font-size:35px;
+}
+
+.stat p{
+    opacity:.85;
+}
+
+/* ABOUT */
+
+.about-box{
+    max-width:850px;
+    margin:auto;
+}
+
+.about-box p{
+    margin-bottom:20px;
+    color:#555;
+}
+
+.quote{
+    background:#e8efe4;
+    border-left:5px solid #286b35;
+    padding:25px;
+    margin:30px 0;
+    font-family:Georgia,serif;
+    font-size:21px;
+}
+
+/* CROPS */
+
+.crop-card img{
+    height:190px;
+}
+
+.crop-tag{
+    display:inline-block;
+    background:#e8f1e5;
+    color:#286b35;
+    padding:5px 10px;
+    margin-top:12px;
+    font-size:12px;
+    border-radius:20px;
+}
+
+/* FARMING */
+
+.method{
+    display:grid;
+    grid-template-columns:100px 1fr;
+    gap:25px;
+    background:white;
+    border:1px solid #ddd;
+    padding:25px;
+    margin-bottom:18px;
+    border-radius:6px;
+}
+
+.method-number{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:#286b35;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:25px;
+    font-weight:bold;
+}
+
+.method h3{
+    color:#286b35;
+    margin-bottom:5px;
+}
+
+/* IRRIGATION */
+
+.water-box{
+    background:#e9f1f5;
+    padding:30px;
+    border-left:5px solid #397da3;
+    margin-bottom:35px;
+}
+
+.water-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.water-card{
+    background:white;
+    padding:25px;
+    border:1px solid #ddd;
+    border-radius:6px;
+}
+
+.water-card h3{
+    color:#286b35;
+    margin-bottom:10px;
+}
+
+/* LIVESTOCK */
+
+.animal{
+    text-align:center;
+}
+
+.animal img{
+    height:230px;
+}
+
+/* CONTACT */
+
+.contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.contact-info{
+    background:#286b35;
+    color:white;
+    padding:35px;
+    border-radius:6px;
+}
+
+.contact-info h2{
+    font-family:Georgia,serif;
+    margin-bottom:20px;
+}
+
+.contact-info p{
+    margin:15px 0;
+}
+
+form{
+    background:white;
+    padding:30px;
+    border:1px solid #ddd;
+    border-radius:6px;
+}
+
+.input{
+    width:100%;
+    padding:13px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:4px;
+    font-family:inherit;
+}
+
+textarea{
+    min-height:130px;
+    resize:vertical;
+}
+
+/* FOOTER */
+
+footer{
+    background:#1d2a20;
+    color:#ddd;
+    padding:35px 20px;
+    text-align:center;
+}
+
+footer strong{
+    color:white;
+}
+
+.footer-links{
+    margin-top:12px;
+}
+
+.footer-links span{
+    margin:0 10px;
+    cursor:pointer;
+}
+
+.footer-links span:hover{
+    color:#d48b2d;
+}
+
+/* MOBILE */
+
+@media(max-width:800px){
+
+    nav{
+        position:absolute;
+        top:72px;
+        left:0;
+        width:100%;
+        background:white;
+        display:none;
+        flex-direction:column;
+        padding:20px;
+        border-top:1px solid #ddd;
+    }
+
+    nav.show{
+        display:flex;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    .hero-content h1{
+        font-size:40px;
+    }
+
+    .cards,
+    .water-grid{
+        grid-template-columns:1fr;
+    }
+
+    .info,
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+
+    .stat-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap:25px;
+    }
+
+    .method{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:450px){
+    .hero{
+        min-height:500px;
+    }
+
+    .hero-content h1{
+        font-size:34px;
+    }
+
+    .stat-grid{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="navbar">
+
+    <div class="logo">
+        Green<span>Field</span>
+    </div>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
+
+    <nav id="nav">
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('about')">About</a>
+        <a onclick="showPage('crops')">Crops</a>
+        <a onclick="showPage('farming')">Farming</a>
+        <a onclick="showPage('irrigation')">Irrigation</a>
+        <a onclick="showPage('livestock')">Livestock</a>
+        <a onclick="showPage('contact')">Contact</a>
+    </nav>
+
+</div>
+</header>
+
+
+<!-- ================= HOME ================= -->
+
+<section id="home" class="page active">
+
+<div class="hero">
+<div class="hero-content">
+
+    <h1>Growing a Better Future Through Agriculture</h1>
+
+    <p>
+        Agriculture is more than growing crops. It is about caring for
+        the soil, protecting natural resources and producing healthy
+        food for generations to come.
+    </p>
+
+    <button class="btn" onclick="showPage('crops')">
+        Explore Crops
+    </button>
+
+</div>
+</div>
+
+
+<div class="container">
+
+<div class="title">
+    <h2>Why Agriculture Matters</h2>
+    <p>Good farming supports families, communities and the environment.</p>
+</div>
+
+<div class="info">
+
+<div>
+    <h2>From Soil to Table</h2>
+
+    <p>
+        Every meal begins somewhere in a field, garden or farm.
+        Farmers work through different seasons to grow vegetables,
+        grains, fruits and many other products.
+    </p>
+
+    <p>
+        Modern agriculture combines traditional knowledge with
+        better technology to improve production while taking care
+        of the land.
+    </p>
+
+    <button class="btn" onclick="showPage('about')">
+        Learn More
+    </button>
+</div>
+
+<img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1000&q=80">
+
+</div>
+</div>
+
+
+<div class="stats">
+
+<div class="stat-grid">
+
+<div class="stat">
+    <h3>70%</h3>
+    <p>Rural Employment</p>
+</div>
+
+<div class="stat">
+    <h3>40+</h3>
+    <p>Main Food Crops</p>
+</div>
+
+<div class="stat">
+    <h3>365</h3>
+    <p>Days of Farm Work</p>
+</div>
+
+<div class="stat">
+    <h3>1</h3>
+    <p>Healthy Planet</p>
+</div>
+
+</div>
+</div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about" class="page">
+
+<div class="container">
+
+<div class="title">
+    <h2>About Agriculture</h2>
+    <p>Understanding the work behind our food.</p>
+</div>
+
+<div class="about-box">
+
+<p>
+Agriculture is the practice of cultivating plants and raising animals
+for food, fiber and other useful products. It is one of the oldest
+activities of human civilization.
+</p>
+
+<p>
+Farmers understand their land, weather conditions and crops.
+Their everyday decisions can affect the quality and quantity of
+the harvest.
+</p>
+
+<div class="quote">
+“Healthy soil is the foundation of healthy crops and a healthy future.”
+</div>
+
+<p>
+Today farmers are using improved seeds, machinery, irrigation systems,
+weather information and digital tools to make farming more efficient.
+At the same time, traditional farming knowledge remains valuable.
+</p>
+
+<p>
+Sustainable agriculture tries to balance productivity with the
+long-term health of soil, water and surrounding ecosystems.
+</p>
+
+</div>
+
+</div>
+
+<div class="container">
+
+<div class="info">
+
+<img src="https://images.unsplash.com/photo-1523742810092-1d7e4a2b5f6b?auto=format&fit=crop&w=1000&q=80">
+
+<div>
+<h2>The Farmer's Role</h2>
+
+<p>
+Farmers make hundreds of decisions throughout a growing season.
+They choose seeds, prepare the soil, manage water, control weeds,
+protect crops and finally harvest the produce.
+</p>
+
+<p>
+Their work requires patience because agriculture depends heavily
+on nature and changing weather.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= CROPS ================= -->
+
+<section id="crops" class="page">
+
+<div class="container">
+
+<div class="title">
+    <h2>Important Crops</h2>
+    <p>Different crops have different soil, climate and water needs.</p>
+</div>
+
+<div class="cards">
+
+<div class="card crop-card">
+<img src="https://images.unsplash.com/photo-1536633052549-6c3d5c7b9f9c?auto=format&fit=crop&w=800&q=80">
+<div class="card-content">
+<h3>Wheat</h3>
+<p>
+Wheat is one of the world's most important cereal crops.
+It is commonly used for bread, flour and many food products.
+</p>
+<span class="crop-tag">Cereal Crop</span>
+</div>
+</div>
+
+
+<div class="card crop-card">
+<img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=800&q=80">
+<div class="card-content">
+<h3>Corn</h3>
+<p>
+Corn is widely grown for human food, animal feed and several
+industrial products.
+</p>
+<span class="crop-tag">Cereal Crop</span>
+</div>
+</div>
+
+
+<div class="card crop-card">
+<img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=800&q=80">
+<div class="card-content">
+<h3>Potato</h3>
+<p>
+Potatoes grow underground and are an important food crop in
+many parts of the world.
+</p>
+<span class="crop-tag">Vegetable</span>
+</div>
+</div>
+
+
+<div class="card crop-card">
+<img src="https://images.unsplash.com/photo-1536633052549-6c3d5c7b9f9c?auto=format&fit=crop&w=800&q=80">
+<div class="card-content">
+<h3>Rice</h3>
+<p>
+Rice is a major staple food for billions of people and is grown
+mainly in warm regions.
+</p>
+<span class="crop-tag">Staple Food</span>
+</div>
+</div>
+
+
+<div class="card crop-card">
+<img src="https://images.unsplash.com/photo-1598514982901-ae6276a1c8f7?auto=format&fit=crop&w=800&q=80">
+<div class="card-content">
+<h3>Tomato</h3>
+<p>
+Tomatoes are widely grown in gardens and farms and are used
+fresh as well as in processed foods.
+</p>
+<span class="crop-tag">Vegetable</span>
+</div>
+</div>
+
+
+<div class="card crop-card">
+<img src="https://images.unsplash.com/photo-1599909533730-f9d1c6a6f1f1?auto=format&fit=crop&w=800&q=80">
+<div class="card-content">
+<h3>Cotton</h3>
+<p>
+Cotton is an important fiber crop used to produce clothing
+and many textile products.
+</p>
+<span class="crop-tag">Fiber Crop</span>
+</div>
+</div>
+
+</div>
+</div>
+
+</section>
+
+
+<!-- ================= FARMING ================= -->
+
+<section id="farming" class="page">
+
+<div class="container">
+
+<div class="title">
+<h2>Farming Methods</h2>
+<p>Different approaches help farmers manage land and resources.</p>
+</div>
+
+
+<div class="method">
+
+<div class="method-number">01</div>
+
+<div>
+<h3>Organic Farming</h3>
+<p>
+Organic farming focuses on natural methods such as compost,
+crop rotation and biological pest management.
+</p>
+</div>
+
+</div>
+
+
+<div class="method">
+
+<div class="method-number">02</div>
+
+<div>
+<h3>Conventional Farming</h3>
+<p>
+Conventional farming uses modern machinery, fertilizers,
+crop protection products and improved farming techniques.
+</p>
+</div>
+
+</div>
+
+
+<div class="method">
+
+<div class="method-number">03</div>
+
+<div>
+<h3>Mixed Farming</h3>
+<p>
+Mixed farming combines crop production with livestock,
+allowing different farm activities to support each other.
+</p>
+</div>
+
+</div>
+
+
+<div class="method">
+
+<div class="method-number">04</div>
+
+<div>
+<h3>Sustainable Farming</h3>
+<p>
+Sustainable farming aims to produce food while protecting
+soil fertility, water resources and biodiversity.
+</p>
+</div>
+
+</div>
+
+
+<div class="method">
+
+<div class="method-number">05</div>
+
+<div>
+<h3>Precision Agriculture</h3>
+<p>
+Sensors, satellite information and digital tools can help
+farmers understand exactly where crops need water or nutrients.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= IRRIGATION ================= -->
+
+<section id="irrigation" class="page">
+
+<div class="container">
+
+<div class="title">
+<h2>Irrigation & Water</h2>
+<p>Water management is one of the most important parts of farming.</p>
+</div>
+
+<div class="water-box">
+
+<h3>Why Water Management Matters</h3>
+
+<p>
+Plants need the right amount of water at the right time.
+Efficient irrigation can reduce unnecessary water loss and
+help crops grow more consistently.
+</p>
+
+</div>
+
+
+<div class="water-grid">
+
+<div class="water-card">
+<h3>💧 Drip Irrigation</h3>
+<p>
+Water is delivered slowly near the roots of plants.
+This method can be useful for vegetables, fruits and many
+high-value crops.
+</p>
+</div>
+
+
+<div class="water-card">
+<h3>🌧️ Sprinkler Irrigation</h3>
+<p>
+Sprinklers distribute water over the field in a way similar
+to rainfall. It can be useful for many different crops.
+</p>
+</div>
+
+
+<div class="water-card">
+<h3>🚜 Surface Irrigation</h3>
+<p>
+Water flows across the soil surface and reaches plants through
+gravity. It is one of the older irrigation approaches.
+</p>
+</div>
+
+</div>
+
+
+<div class="info" style="margin-top:50px;">
+
+<img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=1000&q=80">
+
+<div>
+
+<h2>Save Every Drop</h2>
+
+<p>
+Farmers can improve water efficiency by checking soil moisture,
+repairing leaks, watering at suitable times and choosing crops
+that match local climate conditions.
+</p>
+
+<p>
+Good irrigation planning helps protect both crops and valuable
+freshwater resources.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= LIVESTOCK ================= -->
+
+<section id="livestock" class="page">
+
+<div class="container">
+
+<div class="title">
+<h2>Livestock Farming</h2>
+<p>Animals are an important part of many farming systems.</p>
+</div>
+
+
+<div class="cards">
+
+<div class="card animal">
+
+<img src="https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=800&q=80">
+
+<div class="card-content">
+
+<h3>Cattle</h3>
+
+<p>
+Cattle can provide milk, meat and other useful farm products.
+Good nutrition, clean water and proper animal care are essential.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="card animal">
+
+<img src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=800&q=80">
+
+<div class="card-content">
+
+<h3>Poultry</h3>
+
+<p>
+Chickens are raised for eggs and meat. Clean housing and
+balanced feed help maintain healthy birds.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="card animal">
+
+<img src="https://images.unsplash.com/photo-1484557985045-edf25e08da73?auto=format&fit=crop&w=800&q=80">
+
+<div class="card-content">
+
+<h3>Goats</h3>
+
+<p>
+Goats can adapt to different environments and are commonly
+kept for milk, meat and other farm products.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="container">
+
+<div class="quote">
+Healthy animals, clean surroundings and responsible care are
+important for successful livestock farming.
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+
+<section id="contact" class="page">
+
+<div class="container">
+
+<div class="title">
+<h2>Contact Us</h2>
+<p>Have a question about agriculture? Send us a message.</p>
+</div>
+
+
+<div class="contact-grid">
+
+<div class="contact-info">
+
+<h2>GreenField Agriculture</h2>
+
+<p>
+📍 Rural Farming Knowledge Center
+</p>
+
+<p>
+📞 +91 98765 43210
+</p>
+
+<p>
+✉️ hello@greenfield.example
+</p>
+
+<p>
+🕘 Monday - Saturday: 9:00 AM - 6:00 PM
+</p>
+
+</div>
+
+
+<form onsubmit="sendMessage(event)">
+
+<input class="input" type="text" placeholder="Your Name" required>
+
+<input class="input" type="email" placeholder="Your Email" required>
+
+<input class="input" type="text" placeholder="Subject">
+
+<textarea class="input" placeholder="Write your message..." required></textarea>
+
+<button class="btn" type="submit">
+Send Message
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+
+<footer>
+
+<p>
+© 2026 <strong>GreenField Agriculture</strong> — Growing with nature.
+</p>
+
+<div class="footer-links">
+<span onclick="showPage('home')">Home</span>
+<span onclick="showPage('about')">About</span>
+<span onclick="showPage('crops')">Crops</span>
+<span onclick="showPage('contact')">Contact</span>
+</div>
+
+</footer>
+
+
+<script>
+
+/* PAGE SYSTEM */
+
+function showPage(page){
+
+    document.querySelectorAll(".page").forEach(function(section){
+        section.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+    document.getElementById("nav").classList.remove("show");
+}
+
+
+/* MOBILE MENU */
+
+function toggleMenu(){
+
+    document.getElementById("nav").classList.toggle("show");
+
+}
+
+
+/* CONTACT FORM */
+
+function sendMessage(event){
+
+    event.preventDefault();
+
+    alert("Thank you! Your message has been received.");
+
+    event.target.reset();
+
+}
+
+</script>
+
+</body>
+</html>
